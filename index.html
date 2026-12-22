@@ -466,6 +466,65 @@ body.editando [data-edit] { outline: 2px dashed rgba(236,122,8,.6); outline-offs
 .sin-js { position: fixed; inset: 0; z-index: 20000; background: var(--navy); color: #fff; font: 18px/1.5 var(--f-txt); padding: 32px 24px; }
 .sin-js b { display: block; font-size: 22px; margin-bottom: 10px; color: var(--ambar); }
 
+/* === TECLAS DIBUJADAS (índice y ayuda) === */
+kbd { display: inline-block; font: 600 .82em/1.4 var(--f-mono); color: var(--navy); background: #fff; border: 1.5px solid var(--navy); border-bottom-width: 3px;
+  border-radius: .3em; padding: 0 .45em; white-space: nowrap; }
+kbd .fl { width: 1.05em; height: 1.05em; vertical-align: -.16em; }
+kbd .fl.iz { transform: rotate(180deg); } kbd .fl.ab { transform: rotate(90deg); } kbd .fl.ar { transform: rotate(-90deg); }
+
+/* === ÍNDICE GENERAL (hoja 2) === */
+.partes a { display: grid; grid-template-columns: 128px 1fr; align-items: baseline; flex: 1; align-content: center; border-bottom: 1px solid var(--linea); cursor: pointer; color: var(--tinta); }
+.partes a:first-child { border-top: 1px solid var(--linea); }
+.partes .n { font-family: var(--f-mono); font-size: 22px; color: var(--navy-2); }
+.partes b { font: 600 31px/1.1 var(--f-tit); color: var(--navy); }
+.partes small { grid-column: 2; font-size: 22px; line-height: 1.25; color: var(--tinta-2); }
+.partes a:hover b { color: var(--rojo); }
+.toques { display: flex; flex-wrap: wrap; gap: 10px; }
+.toques a { font: 500 21px var(--f-txt); padding: 7px 14px; border: 2px solid var(--navy); border-radius: 5px; background: #fff; color: var(--navy); cursor: pointer; }
+.toques a span { font-family: var(--f-mono); font-size: 18px; color: var(--tinta-2); margin-right: 9px; }
+.toques a:hover { background: var(--navy); color: #fff; } .toques a:hover span { color: #cfd8ea; }
+.ver-ayuda { align-self: flex-start; margin-top: auto; font: 600 25px var(--f-txt); padding: 12px 22px; border: 0; border-radius: 6px; background: var(--navy); color: #fff; cursor: pointer; }
+.ver-ayuda kbd { margin-left: 10px; border-color: #9fb3d9; }
+.ver-ayuda:hover { background: var(--navy-2); }
+
+/* === AYUDA (tecla H) ===
+   Cuadro fuera del escenario y por encima de todo. La letra sale del tamaño de la ventana (ancho y alto):
+   entra completo en una notebook y se lee proyectado. En pantallas táctiles muestra los gestos (.ay-tacto). */
+#ayuda { position: fixed; inset: 0; z-index: 11000; display: none; align-items: center; justify-content: center; background: rgba(13,23,38,.68);
+  font: clamp(14px, min(1.16vw, 2.06vh), 30px)/1.3 var(--f-txt); color: var(--tinta); }
+#ayuda.on { display: flex; }
+.ay-caja { width: min(74em, 94vw); max-height: 94vh; overflow: auto; background: #fff; border-top: .3em solid var(--naranja); border-radius: 6px; box-shadow: 0 1.2em 3.5em rgba(0,0,0,.45); outline: none; }
+.ay-cab { display: flex; align-items: flex-start; gap: 1em; background: var(--navy); color: #fff; padding: .95em 1.7em 1.05em; }
+.ay-cab h2 { font: 600 2.15em/1.05 var(--f-tit); color: #fff; margin: 0; max-width: none; }
+.ay-cab p { margin: .35em 0 0; color: #cfd8ea; }
+.ay-x { margin-left: auto; font: 400 2em/1 var(--f-txt); color: #fff; background: none; border: 0; padding: 0 .1em; cursor: pointer; }
+.ay-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(19em, 1fr)); gap: 1.4em 2.4em; padding: 1.2em 1.7em .8em; }
+.ay-cols h3 { font-size: 1.45em; margin: 0 0 .35em; padding-bottom: .2em; border-bottom: 2px solid var(--navy); }
+.ay-cols dl { display: grid; grid-template-columns: auto 1fr; gap: .55em .9em; align-items: baseline; margin: 0; }
+.ay-cols dt { display: flex; gap: .3em; font-weight: 600; color: var(--navy); } .ay-cols dd { margin: 0; }
+.ay-cols dl.ay-hojas { display: block; }
+.ay-hojas dt { font: 600 1.18em/1.2 var(--f-tit); } .ay-hojas dd { margin: .1em 0 .6em; }
+.ay-hojas button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.ay-hojas u { text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.ay-hojas button:hover { color: var(--rojo); }
+.ay-hojas button span { display: inline-block; margin-left: .3em; font: 500 .76em var(--f-mono); color: var(--tinta-2); } .ay-hojas button span::before { content: 'hoja '; }
+.ay-pie { display: flex; align-items: center; gap: .8em; padding: .5em 1.7em 1.15em; }
+.ay-pie p { margin: 0 auto 0 0; color: var(--tinta-2); font-size: .92em; }
+.ay-pie button { font: 600 1.05em var(--f-txt); padding: .5em 1.3em; border: 2px solid var(--navy); border-radius: 6px; background: #fff; color: var(--navy); cursor: pointer; white-space: nowrap; }
+.ay-pie .ay-ppal { background: var(--navy); color: #fff; } .ay-pie .ay-ppal:hover { background: var(--navy-2); }
+#ayuda button:focus-visible { outline: 3px solid var(--naranja); outline-offset: 2px; }
+.ay-tacto, .btn-ayuda { display: none; }
+.btn-ayuda { position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); z-index: 2400; width: 42px; height: 42px; border-radius: 50%;
+  font: 600 21px/1 var(--f-txt); color: #fff; background: rgba(20,40,75,.92); border: 1.5px solid #9fb3d9; padding: 0; }
+@media (pointer: coarse) {
+  #ayuda { font-size: 16px; }
+  .ay-pc, .ay-cols.ay-pc { display: none; } span.ay-tacto { display: inline; } .ay-cols.ay-tacto { display: grid; } .btn-ayuda { display: block; }
+  .ay-cab { padding: .8em 1em .9em; } .ay-cab h2 { font-size: 1.6em; } .ay-cols { padding: 1em 1em .6em; } .ay-pie { padding: .4em 1em 1em; justify-content: flex-end; }
+  body.sim-celu .btn-ayuda { display: none; }
+}
+@media (pointer: coarse) and (orientation: portrait) { .btn-ayuda { bottom: 84px; } }   /* deja libre el botón naranja */
+@media print { #ayuda, .btn-ayuda { display: none !important; } }
+
 /* === CELULAR: SIMULADOR A PANTALLA COMPLETA ===
    En pantallas chicas el escenario de 1920×1080 queda a ~1/5 y el simulador no se puede tocar.
    El bloque #sim se muda a esta capa (fuera del escenario escalado), con medidas reales de pantalla. */
@@ -867,6 +926,75 @@ table.t.tmej td:nth-child(2) { text-align: center; }
 <button class="edit-toggle" id="editToggle" title="Editar textos (E)">Editar textos</button>
 <div id="panelNotas"><h4>Notas · <span id="notasTit"></span></h4><div id="notasTxt"></div></div>
 
+<!-- === AYUDA (tecla H) === se abre sola al entrar a la presentación; en el celular, con el botón «?». Va fuera del escenario. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="flTecla" viewBox="0 0 16 16"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol></svg>
+<button type="button" class="btn-ayuda" data-ayuda aria-label="Ayuda">?</button>
+<div id="ayuda">
+  <div class="ay-caja" role="dialog" aria-modal="true" aria-labelledby="ayudaTit" tabindex="-1">
+    <div class="ay-cab">
+      <div>
+        <h2 id="ayudaTit">Cómo usar la presentación</h2>
+        <p>Son <span data-cuenta="defensa"></span> hojas para la defensa y <span data-cuenta="anexo"></span> de anexo. <span class="ay-pc"><kbd>H</kbd> abre y cierra esta ayuda en cualquier hoja.</span><span class="ay-tacto"><kbd>?</kbd> abre esta ayuda en cualquier hoja.</span></p>
+      </div>
+      <button type="button" class="ay-x" data-ay-cerrar aria-label="Cerrar la ayuda">×</button>
+    </div>
+    <div class="ay-cols ay-pc">
+      <section>
+        <h3>Moverse</h3>
+        <dl>
+          <dt><kbd aria-label="flecha derecha"><svg class="fl"><use href="#flTecla"/></svg></kbd><kbd aria-label="flecha abajo"><svg class="fl ab"><use href="#flTecla"/></svg></kbd><kbd>Espacio</kbd><kbd>AvPág</kbd></dt><dd>Hoja siguiente</dd>
+          <dt><kbd aria-label="flecha izquierda"><svg class="fl iz"><use href="#flTecla"/></svg></kbd><kbd aria-label="flecha arriba"><svg class="fl ar"><use href="#flTecla"/></svg></kbd><kbd>RePág</kbd></dt><dd>Hoja anterior</dd>
+          <dt>Rueda del mouse</dt><dd>Siguiente o anterior</dd>
+          <dt><kbd>I</kbd></dt><dd>Índice: qué contiene y cómo funciona</dd>
+          <dt><kbd>A</kbd></dt><dd>Índice del anexo</dd>
+          <dt><kbd>Inicio</kbd></dt><dd>Portada</dd>
+          <dt><kbd>Fin</kbd></dt><dd>Conclusiones</dd>
+        </dl>
+      </section>
+      <section>
+        <h3>Ver y editar</h3>
+        <dl>
+          <dt><kbd>H</kbd></dt><dd>Esta ayuda</dd>
+          <dt><kbd>F</kbd></dt><dd>Pantalla completa</dd>
+          <dt><kbd>N</kbd></dt><dd>Notas: qué decir en cada hoja</dd>
+          <dt><kbd>E</kbd></dt><dd>Editar los títulos y la portada, solo en este navegador. También con un clic en la esquina superior izquierda</dd>
+          <dt><kbd>Ctrl</kbd><kbd>S</kbd></dt><dd>Descargar una copia con esos cambios</dd>
+          <dt><kbd>Esc</kbd></dt><dd>Cerrar la ayuda o una ficha, terminar de editar o salir de pantalla completa</dd>
+        </dl>
+      </section>
+      <section>
+        <h3>Hojas que se pueden tocar</h3>
+        <dl class="ay-hojas">
+          <dt><button type="button" data-ir-id="slideSim"><u>Simulador de la instalación</u> <span data-hoja="slideSim"></span></button></dt>
+          <dd>Clic en una barra o un circuito: pone una falla. Clic en un interruptor: lo abre o lo cierra. <b>Reponer todo</b> vuelve al inicio.</dd>
+          <dt><button type="button" data-ir-id="slideFV"><u>Simulador solar 3D</u> <span data-hoja="slideFV"></span></button></dt>
+          <dd>Arrastrar gira la vista y la rueda acerca. Los controles cambian el día, la hora y los paneles.</dd>
+          <dt><button type="button" data-ir-id="slideEquipos"><u>Equipos</u> <span data-hoja="slideEquipos"></span></button></dt>
+          <dd>Clic en un equipo: muestra su ficha.</dd>
+          <dt>Gráficos</dt>
+          <dd>Pasar el mouse muestra los valores. Los botones cambian el día o el caso.</dd>
+        </dl>
+      </section>
+    </div>
+    <div class="ay-cols ay-tacto">
+      <section>
+        <dl>
+          <dt>Deslizar</dt><dd>Hoja siguiente o anterior</dd>
+          <dt>Girar el celular</dt><dd>En horizontal las hojas se ven más grandes</dd>
+          <dt>Dos dedos</dt><dd>Agrandan la hoja</dd>
+          <dt>Botón naranja</dt><dd>Abre el simulador o el gráfico en pantalla completa. Ahí un dedo mueve o gira, y dos dedos acercan</dd>
+          <dt>Tocar</dt><dd>Un gráfico muestra sus valores; un equipo, su ficha; un tema del índice lleva a esa hoja</dd>
+        </dl>
+      </section>
+    </div>
+    <div class="ay-pie">
+      <p class="ay-pc">En el celular se desliza para pasar de hoja, y un botón naranja abre los simuladores en pantalla completa.</p>
+      <button type="button" class="ay-indice" data-ir-id="slideIndice">Ver el índice</button>
+      <button type="button" class="ay-ppal" data-ay-cerrar>Cerrar</button>
+    </div>
+  </div>
+</div>
+
 <div class="deck-viewport">
 <div class="deck-stage" id="deckStage">
 
@@ -894,11 +1022,58 @@ table.t.tmej td:nth-child(2) { text-align: center; }
     <line x1="540" y1="30" x2="540" y2="200" stroke="#6b7a90" stroke-width="5" stroke-dasharray="10 8"/>
   </svg>
   <div class="rotulo" data-sec="Portada"></div>
-  <aside class="notas">Presentamos el Trabajo Final: un secadero de fruta en San Rafael que se pasa de la potencia contratada. Vamos a mostrar el diagnóstico, el diseño en baja tensión con sus protecciones, la curva de carga y el parque solar. Con F se pasa a pantalla completa y con N se ven estas notas.</aside>
+  <aside class="notas">Presentamos el Trabajo Final: un secadero de fruta en San Rafael que se pasa de la potencia contratada. Vamos a mostrar el diagnóstico, el diseño en baja tensión con sus protecciones, la curva de carga y el parque solar. Con H se ven todos los comandos: F es pantalla completa y N muestra estas notas.</aside>
+</section>
+
+<!-- ============================ ÍNDICE: QUÉ CONTIENE Y CÓMO FUNCIONA ============================ -->
+<!-- Los números de hoja los pone deck.js: cada renglón va desde el data-parte de su parte hasta el siguiente. -->
+<section class="slide" data-titulo="Índice" id="slideIndice">
+  <div class="marco">
+    <p class="kicker">Índice</p>
+    <h2 data-edit>Qué contiene esta presentación y cómo funciona</h2>
+    <div class="cols" style="grid-template-columns:1.3fr 1fr;gap:64px">
+      <div class="col partes rv d1">
+        <a data-parte-de="planta"><span class="n"></span><b>El problema y la planta</b><small>El exceso de potencia, cómo funciona la planta y qué no puede parar</small></a>
+        <a data-parte-de="unifilar"><span class="n"></span><b>Unifilar</b><small>La instalación nueva en siete partes, de la red a cada circuito</small></a>
+        <a data-parte-de="cortocircuito"><span class="n"></span><b>Cortocircuito y protecciones</b><small>Una cuenta paso a paso, las corrientes en cada punto y quién corta primero</small></a>
+        <a data-parte-de="simulador"><span class="n"></span><b>Simulador de la instalación</b><small>Fallas, fugas, cortes de red y demanda, para probar en vivo</small></a>
+        <a data-parte-de="demanda"><span class="n"></span><b>Curva de carga y contrato</b><small>Qué se consume a lo largo del día, qué aplana la solar y cuánta potencia contratar</small></a>
+        <a data-parte-de="solar"><span class="n"></span><b>Parque solar de 50&nbsp;kW</b><small>Cuántos módulos van, el parque hora por hora en 3D y cómo se conecta</small></a>
+        <a data-parte-de="equipos"><span class="n"></span><b>Equipos y normativa</b><small>Cada equipo con la cuenta que lo justifica, y el trámite con EDEMSA</small></a>
+        <a data-parte-de="energia"><span class="n"></span><b>Gestión de la energía</b><small>Método basado en ISO 50001, con el gas incluido: línea base y CUSUM</small></a>
+        <a data-parte-de="cierre"><span class="n"></span><b>Conclusiones</b><small>Qué conviene hacer y qué supuestos falta confirmar</small></a>
+        <a data-parte-de="anexo"><span class="n"></span><b>Anexo</b><small>Tableros, alimentadores, tarifa, costos, fichas de equipos, planos y fuentes</small></a>
+      </div>
+      <div class="col rv d2">
+        <h3>Cómo funciona</h3>
+        <ul class="lista cmp">
+          <li><b>Las primeras <span data-cuenta="defensa"></span> hojas son la defensa.</b> El anexo tiene el detalle para contestar preguntas.</li>
+          <li><b>Los simuladores calculan en el momento</b>, con las mismas fórmulas de la memoria.</li>
+          <li><b>Todavía no hay mediciones.</b> Lo supuesto y lo simulado está marcado.</li>
+          <li><b>Es un solo archivo.</b> Una vez abierto, anda sin internet.</li>
+          <li>Un clic en un tema lleva a esa hoja; <kbd>I</kbd> vuelve a este índice. <kbd>N</kbd> muestra las notas: qué decir en cada hoja.</li>
+        </ul>
+        <h3 style="margin-top:20px">Hojas que se pueden tocar</h3>
+        <div class="toques">
+          <a data-ir-id="slideTI"><span data-hoja="slideTI"></span>Curvas de selectividad</a>
+          <a data-ir-id="slideSim"><span data-hoja="slideSim"></span>Simulador de la instalación</a>
+          <a data-ir-id="slideCarga"><span data-hoja="slideCarga" data-hasta="slideAplana"></span>Curvas del día</a>
+          <a data-ir-id="slideIV"><span data-hoja="slideIV"></span>Curvas de los paneles</a>
+          <a data-ir-id="slideFV"><span data-hoja="slideFV"></span>Simulador solar 3D</a>
+          <a data-ir-id="slideConexion"><span data-hoja="slideConexion"></span>Conexión solar</a>
+          <a data-ir-id="slideEquipos"><span data-hoja="slideEquipos"></span>Fichas de equipos</a>
+          <a data-ir-id="slideSGE2"><span data-hoja="slideSGE2"></span>Línea base y CUSUM</a>
+        </div>
+        <button type="button" class="ver-ayuda" data-ayuda>Ver todos los comandos <kbd>H</kbd></button>
+      </div>
+    </div>
+  </div>
+  <div class="rotulo" data-sec="Índice"></div>
+  <aside class="notas">El recorrido: primero el problema y la planta; después la instalación nueva, con el cortocircuito y las protecciones; sigue la demanda, con el contrato y el parque solar; y al final los equipos, la gestión de la energía y las conclusiones. Las hojas que se tocan calculan en vivo. Un clic en un tema lleva a esa hoja, con I se vuelve a este índice y con H se ven todos los comandos.</aside>
 </section>
 
 <!-- ============================ 2. EL PROBLEMA ============================ -->
-<section class="slide" data-titulo="El problema">
+<section class="slide" data-titulo="El problema" data-parte="planta">
   <div class="marco">
     <p class="kicker">Situación</p>
     <h2 data-edit>Se pasa de la potencia contratada, y nadie sabe por qué</h2>
@@ -980,7 +1155,7 @@ table.t.tmej td:nth-child(2) { text-align: center; }
 </section>
 
 <!-- ============================ 5. UNIFILAR COMPLETO ============================ -->
-<section class="slide" data-titulo="Unifilar completo">
+<section class="slide" data-titulo="Unifilar completo" data-parte="unifilar">
   <div class="marco" style="padding-top:44px">
     <p class="kicker">Unifilar · resumen</p>
     <h2 style="font-size:54px;margin-bottom:10px" data-edit>Unifilar completo, de la red a cada circuito</h2>
@@ -1168,7 +1343,7 @@ table.t.tmej td:nth-child(2) { text-align: center; }
 </section>
 
 <!-- ============================ 13. HIPÓTESIS DE CORTOCIRCUITO ============================ -->
-<section class="slide" data-titulo="Hipótesis de cortocircuito">
+<section class="slide" data-titulo="Hipótesis de cortocircuito" data-parte="cortocircuito">
   <div class="marco">
     <p class="kicker">Cortocircuito · IEC 60909</p>
     <h2 data-edit>Sin el dato de EDEMSA: tres transformadores posibles</h2>
@@ -1286,7 +1461,7 @@ table.t.tmej td:nth-child(2) { text-align: center; }
 </section>
 
 <!-- ============================ 17. SIMULADOR ============================ -->
-<section class="slide" data-titulo="Simulador" id="slideSim">
+<section class="slide" data-titulo="Simulador" data-parte="simulador" id="slideSim">
   <div class="sim" id="sim">
     <div class="izq">
       <div class="cab">
@@ -1338,7 +1513,7 @@ table.t.tmej td:nth-child(2) { text-align: center; }
 </section>
 
 <!-- ============================ 18. CURVA DE CARGA ============================ -->
-<section class="slide" data-titulo="Curva de carga">
+<section class="slide" data-titulo="Curva de carga" data-parte="demanda" id="slideCarga">
   <div class="marco">
     <p class="kicker">Curva de carga · situación actual</p>
     <h2 data-edit>Qué consume cada tablero a lo largo del día</h2>
@@ -1377,7 +1552,7 @@ table.t.tmej td:nth-child(2) { text-align: center; }
 </section>
 
 <!-- ============================ 20. CÓMO APLANA LA SOLAR ============================ -->
-<section class="slide" data-titulo="Cómo aplana la solar">
+<section class="slide" data-titulo="Cómo aplana la solar" id="slideAplana">
   <div class="marco">
     <p class="kicker">Parque solar y curva</p>
     <h2 data-edit>¿Los 50&nbsp;kW solares aplanan la curva? Solos, no</h2>
@@ -1444,7 +1619,7 @@ table.t.tmej td:nth-child(2) { text-align: center; }
 </section>
 
 <!-- ============================ CÓMO SE CALCULAN LOS PANELES (rev. 03) ============================ -->
-<section class="slide" data-titulo="Cálculo de los paneles" id="slideIV">
+<section class="slide" data-titulo="Cálculo de los paneles" data-parte="solar" id="slideIV">
   <div class="marco" style="padding-top:46px">
     <p class="kicker">Parque solar · dimensionamiento</p>
     <h2 data-edit style="font-size:56px;margin-bottom:14px">Cuántos módulos y cómo se conectan: manda la tensión</h2>
@@ -1520,7 +1695,7 @@ table.t.tmej td:nth-child(2) { text-align: center; }
 </section>
 
 <!-- ============================ 23. CÓMO SE CONECTA LA SOLAR ============================ -->
-<section class="slide" data-titulo="Conexión del parque">
+<section class="slide" data-titulo="Conexión del parque" id="slideConexion">
   <div class="marco">
     <p class="kicker">Parque solar · conexión</p>
     <h2 data-edit>Cómo se conecta el parque y qué elementos lleva</h2>
@@ -1561,7 +1736,7 @@ table.t.tmej td:nth-child(2) { text-align: center; }
   <aside class="notas">Este es el recorrido de la energía solar, de los módulos a la red. La interfaz son dos contactores en serie comandados por un relé de tensión y frecuencia, con los ajustes que fija el EPRE. El lugar de conexión no es casual: antes de las cargas, después de los TI del medidor y antes de la transferencia.</aside>
 </section>
 
-<section class="slide" data-titulo="Equipos elegidos" id="slideEquipos">
+<section class="slide" data-titulo="Equipos elegidos" data-parte="equipos" id="slideEquipos">
   <div class="marco">
     <p class="kicker">Selección comercial</p>
     <h2 data-edit style="margin-bottom:18px">Equipos elegidos: cada uno con su cuenta</h2>
@@ -1613,7 +1788,7 @@ table.t.tmej td:nth-child(2) { text-align: center; }
 </section>
 
 <!-- ============================ GESTIÓN DE LA ENERGÍA (rev. 04) ============================ -->
-<section class="slide" data-titulo="Gestión de la energía" id="slideSGE1">
+<section class="slide" data-titulo="Gestión de la energía" data-parte="energia" id="slideSGE1">
   <div class="marco">
     <p class="kicker">Gestión de la energía · método basado en ISO 50001</p>
     <h2 data-edit>El gas es el 92&nbsp;% de la energía: el próximo ahorro está en el túnel</h2>
@@ -1662,7 +1837,7 @@ table.t.tmej td:nth-child(2) { text-align: center; }
 </section>
 
 <!-- ============================ 25. CONCLUSIONES ============================ -->
-<section class="slide" data-titulo="Conclusiones">
+<section class="slide" data-titulo="Conclusiones" data-parte="cierre">
   <div class="marco">
     <p class="kicker">Cierre</p>
     <h2 data-edit>Conclusiones</h2>
@@ -1688,12 +1863,12 @@ table.t.tmej td:nth-child(2) { text-align: center; }
 </section>
 
 <!-- =========================== ANEXO =========================== -->
-<section class="slide" data-titulo="Anexo · índice" data-anexo>
+<section class="slide" data-titulo="Anexo · índice" data-parte="anexo" data-anexo>
   <div class="marco">
     <p class="kicker">Anexo</p>
     <h2 data-edit>Anexo: el detalle</h2>
     <div class="indice" id="indiceAnexo"></div>
-    <p class="chico" style="margin-top:auto">Clic en un tema para ir. La tecla <span class="mono">A</span> vuelve a este índice; <span class="mono">Inicio</span>, a la portada; <span class="mono">Fin</span>, a las conclusiones.</p>
+    <p class="chico" style="margin-top:auto">Clic en un tema para ir. <kbd>A</kbd> vuelve a este índice; <kbd>I</kbd>, al índice general; <kbd>Fin</kbd>, a las conclusiones. <kbd>H</kbd> muestra todos los comandos.</p>
   </div>
   <div class="rotulo" data-sec="Anexo"></div>
   <aside class="notas">Índice del anexo para responder preguntas.</aside>
@@ -2808,7 +2983,7 @@ const Unifilar = (function () {
 
     /* === TABLEROS SECCIONALES Y CIRCUITOS === */
     const nomTS = { 'TS-1': 'Secado · túneles', 'TS-2': 'Esenciales', 'TS-3': 'Línea húmeda', 'TS-4': 'Línea seca', 'TS-5': 'Generales' };
-    const geo = { 'TS-1': [20, 230, 2], 'TS-2': [262, 220, 2], 'TS-3': [500, 120, 1], 'TS-4': [632, 240, 2], 'TS-5': [884, 120, 1] };
+    const geo = { 'TS-1': [20, 230, 2], 'TS-2': [262, 230, 2], 'TS-3': [500, 120, 1], 'TS-4': [632, 240, 2], 'TS-5': [884, 120, 1] };
     Object.keys(geo).forEach(ts => {
       const [x, w, nc] = geo[ts];
       const be = D.ts[ts].barra === 'BE';
@@ -2826,7 +3001,7 @@ const Unifilar = (function () {
       lista.forEach((p, i) => {
         const col = nc === 2 ? i % 2 : 0, fila = nc === 2 ? Math.floor(i / 2) : i;
         const cx = x + 10 + col * (cw + 6), cy = 626 + fila * 37;
-        const extra = ts === 'TS-5' && i >= 3 ? 14 : 0;
+        const extra = ts === 'TS-5' && i >= 3 ? 18 : 0;      // lugar para el rótulo KM5a
         const g = el('g', { class: 'chip', 'data-c': p.id, 'data-z': z, transform: `translate(${cx},${cy + extra})`, style: `--c: var(${c})` }, capaP);
         el('rect', { width: cw, height: 30 }, g);
         txt(g, 7, 20, p.id, 'id');
@@ -2838,7 +3013,7 @@ const Unifilar = (function () {
       });
       if (ts === 'TS-5') {
         el('rect', { x: x + 5, y: 626 + 3 * 37 + 2, width: w - 10, height: 3 * 37 + 18, fill: 'none', stroke: 'var(--azul)', 'stroke-width': 1.6, 'stroke-dasharray': '5 4', rx: 4, 'data-z': z }, capaB);
-        txt(capaB, x + 10, 626 + 3 * 37 + 14, 'KM5a (R1)', 'tag', { 'data-z': z });
+        txt(capaB, x + 10, 626 + 3 * 37 + 13, 'KM5a (R1)', 'tag', { 'data-z': z });
       }
     });
 
@@ -2919,7 +3094,7 @@ const Unifilar = (function () {
 
 /* ===== simulador.js ===== */
 /* ===========================================================================
-   SIMULADOR (diapositiva 17)
+   SIMULADOR (hoja #slideSim)
    Estado de la planta, qué queda con tensión, y los cuatro paneles:
    cortocircuito, fuga a tierra, red y relé de interfaz, demanda.
    Usa MotorCC (cálculo) y Unifilar (dibujo).
@@ -4531,7 +4706,7 @@ const EQUI = (() => {
         const t = ev.target.closest('[data-t]');
         if (t) abrirPop(el, t.dataset.t);
         const l = ev.target.closest('[data-eq-sel]');
-        if (l) { seleccionar(l.dataset.eqSel); cerrarPop(); }
+        if (l) { seleccionar(l.dataset.eqSel); cerrarPop(); return; }      // el clic sigue: deck.js lleva a la hoja de equipos
         ev.stopPropagation();
       };
     }
@@ -5010,10 +5185,11 @@ const SGEUI = (function () {
 /* ===========================================================================
    CONTROLADOR DE LA PRESENTACIÓN
    Escenario fijo de 1920×1080 escalado a la ventana, navegación (teclado,
-   rueda, toque), rótulos y numeración, notas del orador (N), pantalla
-   completa (F), índice del anexo (A), edición de textos (E, Ctrl+S), y el
+   rueda, toque), rótulos y numeración, ayuda (H), notas del orador (N),
+   pantalla completa (F), índices (I, A), edición de textos (E, Ctrl+S), y el
    arranque de gráficos, unifilares y simulador.
-   Parámetros de URL para revisar: ?s=17 (diapositiva), y en el simulador
+   Si se agrega un comando, sumarlo al cuadro #ayuda de plantilla.html.
+   Parámetros de URL para revisar: ?s=18 (hoja), y en el simulador
    &cc=C1-04,2F,min · &fuga=C1-04,0.4 · &ev=corte,ge · &dem=ciruela_claro,63,10 · &cuenta=1
    Simulador solar: &fv=día,cuarto de hora,inclinación,orientación,paso,vista (p. ej. &fv=171,36,25,1,4.8,corte)
    Curvas I-V: &iv=G,T,serie,paralelo (p. ej. &iv=1000,-10,21,1)
@@ -5047,6 +5223,21 @@ const SGEUI = (function () {
     const hoja = an ? `Anexo ${i - nPrin + 1} / ${N - nPrin}` : `Hoja ${i + 1} / ${nPrin}`;
     r.innerHTML = `<span class="sec">${r.dataset.sec || ''}</span><span>Secadero de fruta · San Rafael, Mendoza</span>` +
       `<span>Redes e Instalaciones Eléctricas · Trabajo Final · Rev. 04</span><span class="hoja">${hoja}</span>`;
+  });
+
+  /* === NÚMEROS DE HOJA EN EL ÍNDICE Y EN LA AYUDA ===
+     Salen de acá: no hay ninguno escrito a mano. Cada parte del índice (data-parte-de) va desde la hoja que la abre
+     (data-parte) hasta la anterior a la parte siguiente. */
+  const porId = id => slides.findIndex(s => s.id === id);
+  const iIndice = porId('slideIndice');
+  const nro = i => (i < nPrin ? `${i + 1}` : `A${i - nPrin + 1}`);
+  document.querySelectorAll('[data-hoja]').forEach(e => { e.textContent = nro(porId(e.dataset.hoja)) + (e.dataset.hasta ? '–' + nro(porId(e.dataset.hasta)) : ''); });
+  document.querySelectorAll('[data-cuenta]').forEach(e => { e.textContent = e.dataset.cuenta === 'anexo' ? N - nPrin : nPrin; });
+  const inicios = slides.map((s, i) => (s.dataset.parte ? i : -1)).filter(i => i >= 0);
+  document.querySelectorAll('[data-parte-de]').forEach(a => {
+    const i = slides.findIndex(s => s.dataset.parte === a.dataset.parteDe), j = (inicios.find(k => k > i) || N) - 1;
+    a.dataset.ir = i;
+    a.querySelector('.n').textContent = i === j ? nro(i) : `${nro(i)}–${nro(j)}`;
   });
 
   /* === NAVEGACIÓN === */
@@ -5089,13 +5280,72 @@ const SGEUI = (function () {
       case 'End': ir(nPrin - 1); break;
       case 'n': case 'N': pNotas.classList.toggle('on'); break;
       case 'f': case 'F': pantalla(); break;
+      case 'i': case 'I': ir(iIndice); break;
       case 'a': case 'A': if (iAnexo >= 0) ir(iAnexo); break;
       case 'e': case 'E': editor.alternar(); break;
+      case 'Escape': if (editor.activo) editor.alternar(); break;
     }
   });
+  /* Después de usar un control con el mouse o el dedo, el teclado vuelve a la presentación. Si el control quedara enfocado,
+     las flechas y el control remoto lo moverían a él en vez de pasar de hoja. Con Tab el foco se queda, como siempre. */
+  let conPuntero = false;
+  const soltarControl = () => { const a = document.activeElement; if (conPuntero && a && /^(INPUT|SELECT|BUTTON)$/.test(a.tagName)) a.blur(); };
+  document.addEventListener('pointerdown', () => { conPuntero = true; }, true);
+  document.addEventListener('keydown', () => { conPuntero = false; }, true);
+  document.addEventListener('pointerup', () => setTimeout(() => { if (document.activeElement.tagName !== 'SELECT') soltarControl(); }, 0), true);   // la lista desplegable sigue abierta
+  document.addEventListener('change', e => { if (e.target.tagName === 'SELECT') soltarControl(); }, true);
+
+  /* === AYUDA (H) ===
+     Cuadro #ayuda con todos los comandos. Se abre solo al entrar y con H en cualquier hoja. Escucha en la fase de captura
+     porque el simulador no deja salir las teclas de sus controles. Abierta, las teclas de pasar de hoja solo la cierran
+     (así no se saltea la portada); las de comandos la cierran y además hacen lo suyo. */
+  const ayuda = (() => {
+    const capa = document.getElementById('ayuda'), caja = capa.querySelector('.ay-caja'), btn = capa.querySelector('.ay-ppal');
+    const o = { abierto: false };
+    let volver = null;                                              // dónde estaba el foco, si se abrió con el teclado
+    o.abrir = alEntrar => {
+      if (o.abierto) return;
+      volver = conPuntero ? null : document.activeElement;
+      btn.textContent = alEntrar ? 'Empezar' : 'Cerrar';
+      capa.classList.add('on'); o.abierto = true;
+      caja.scrollTop = 0; caja.focus({ preventScroll: true });
+      celu.actualizar();
+    };
+    o.cerrar = () => {
+      if (!o.abierto) return;
+      capa.classList.remove('on'); o.abierto = false;
+      if (volver && volver !== document.body && volver.isConnected) volver.focus({ preventScroll: true });
+      celu.actualizar();
+    };
+    document.addEventListener('keydown', e => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;               // Ctrl+H es el historial del navegador
+      const k = e.key.length === 1 ? e.key.toLowerCase() : e.key, t = e.target;
+      if (!o.abierto) {
+        if (k === 'h' && !t.isContentEditable) { e.preventDefault(); e.stopPropagation(); o.abrir(); }
+        return;
+      }
+      if (/^F\d/.test(k)) return;                                   // F5, F11: del navegador
+      if (/^[nfaei]$|^Home$|^End$/.test(k)) { o.cerrar(); return; }
+      e.stopPropagation();
+      if (k === 'Tab') {                                            // el foco no sale del cuadro
+        const b = Array.from(capa.querySelectorAll('button')).filter(x => x.offsetParent), i = b.indexOf(document.activeElement);
+        b[e.shiftKey ? (i > 0 ? i : b.length) - 1 : (i + 1) % b.length].focus();
+        e.preventDefault();
+        return;
+      }
+      if (/^(Enter| )$/.test(k) && t.tagName === 'BUTTON') return;  // aprieta ese botón
+      if (/^(Arrow(Up|Down)|Page(Up|Down)| )$/.test(k) && caja.scrollHeight > caja.clientHeight + 2) return;   // ventana chica: desplaza el cuadro
+      if (/^(h|Escape|Enter| |Arrow.*|Page.*)$/.test(k)) { e.preventDefault(); o.cerrar(); }
+    }, true);
+    capa.addEventListener('click', e => { if (e.target === capa || e.target.closest('[data-ay-cerrar], [data-ir-id]')) o.cerrar(); });
+    document.addEventListener('click', e => { if (e.target.closest('[data-ayuda]')) o.abrir(); });
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) o.cerrar(); });   // ahí el Esc lo usa el navegador para salir
+    return o;
+  })();
+
   let ruedaT = 0;
   document.addEventListener('wheel', e => {
-    if (editor.activo) return;
+    if (editor.activo || ayuda.abierto) return;
     const ahora = Date.now();
     if (ahora - ruedaT < 650 || Math.abs(e.deltaY) < 25) return;
     ruedaT = ahora;
@@ -5104,7 +5354,7 @@ const SGEUI = (function () {
   let tx0 = null, ty0 = null;
   document.addEventListener('touchstart', e => { tx0 = e.touches[0].clientX; ty0 = e.touches[0].clientY; }, { passive: true });
   document.addEventListener('touchend', e => {
-    if (tx0 === null) return;
+    if (tx0 === null || ayuda.abierto) return;
     const dx = e.changedTouches[0].clientX - tx0, dy = e.changedTouches[0].clientY - ty0;
     const ampliada = window.visualViewport && window.visualViewport.scale > 1.05;   // con zoom de dos dedos, deslizar mueve la vista
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && !ampliada && !e.target.closest('#sim, #simCelu, .aviso-girar, .lienzo3d, .fvcurva, input[type=range], #ivGraf, .eqpop')) dx < 0 ? sig() : ant();
@@ -5114,16 +5364,16 @@ const SGEUI = (function () {
   /* === ÍNDICE DEL ANEXO === */
   const ind = document.getElementById('indiceAnexo');
   if (ind) {
-    const iSim = slides.findIndex(s => s.id === 'slideSim');
-    let h = `<a data-ir="0"><span>1</span>Volver a la portada</a><a data-ir="${iSim}"><span>${iSim + 1}</span>Simulador</a>`;
-    for (let i = iAnexo + 1; i < N; i++) h += `<a data-ir="${i}"><span>A${i - nPrin + 1}</span>${slides[i].dataset.titulo}</a>`;
+    const iSim = porId('slideSim');
+    let h = `<a data-ir="${iIndice}"><span>${nro(iIndice)}</span>Índice general</a><a data-ir="${iSim}"><span>${nro(iSim)}</span>Simulador</a>`;
+    for (let i = iAnexo + 1; i < N; i++) h += `<a data-ir="${i}"><span>${nro(i)}</span>${slides[i].dataset.titulo}</a>`;
     ind.innerHTML = h;
   }
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-ir]');
     if (a && !editor.activo) ir(+a.dataset.ir);
     const b = e.target.closest('[data-ir-id]');
-    if (b && !editor.activo) { const i = slides.findIndex(s => s.id === b.dataset.irId); if (i >= 0) ir(i); }
+    if (b && !editor.activo) { const i = porId(b.dataset.irId); if (i >= 0) ir(i); }
   });
 
   /* === EDICIÓN DE TEXTOS (E o esquina superior izquierda; Ctrl+S descarga el HTML) ===
@@ -5181,7 +5431,7 @@ const SGEUI = (function () {
     return o;
   })();
 
-  /* === UNIFILARES DE UBICACIÓN (diapositivas 5 a 11) === */
+  /* === UNIFILARES DE UBICACIÓN (hojas de la parte «unifilar») === */
   const ESTADO_NORMAL = { n: { GE: false, BESSo: false }, dev: { QBESS: 'abierto' }, chips: {}, ats: 'I', ge: { instalado: false, marcha: false } };
   function unifilaresChicos() {
     document.querySelectorAll('[data-uni]').forEach(c => {
@@ -5214,7 +5464,7 @@ const SGEUI = (function () {
     });
   }
 
-  /* === EJEMPLO PASO A PASO (diapositiva 14) === */
+  /* === EJEMPLO PASO A PASO (hoja «Ejemplo de cálculo») === */
   function ejemplo() {
     const M = MotorCC.crear(D);
     const c = M.calcular('TG_BNE', { trafo: 500, sk: 250 });
@@ -5396,7 +5646,7 @@ const SGEUI = (function () {
     function actualizar() {
       btn.classList.toggle('on', !abierto && chico() && slides[cur] === slideSim);
       const vertical = window.innerHeight > window.innerWidth && window.innerWidth < 760;
-      if (vertical && !abierto && !avisoVisto) {
+      if (vertical && !abierto && !avisoVisto && !ayuda.abierto) {
         avisoVisto = true; aviso.classList.add('on');
         clearTimeout(avisoT); avisoT = setTimeout(() => aviso.classList.remove('on'), 9000);
       }
@@ -5535,6 +5785,8 @@ const SGEUI = (function () {
   {
     const q0 = new URLSearchParams(location.search), h0 = parseInt((location.hash || '').slice(1), 10);
     if (q0.get('quieto')) document.body.classList.add('quieto');
+    // La ayuda se abre sola al entrar. Un link a una hoja (#14) no la abre, y recargar tampoco: ir() ya puso el número en la dirección.
+    else if (!h0 && !q0.has('s')) ayuda.abrir(true);
     ir((parseInt(q0.get('s'), 10) || h0 || 1) - 1);
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(arrancar); else arrancar();
